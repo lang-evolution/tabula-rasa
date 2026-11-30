@@ -2,9 +2,10 @@
 
 The "clean slate" amnesiac nixos environment that starts fresh on every reboot.
 
-Includes:
+It prevents "works on my machine" issues and provides enhanced security,
+since sensitive information is stored in volatile memory and thus purged on shutdown.
 
-* Base NixOS configuration for the MSI Vector Laptop
+* Base OS + editions for different devices
 * Hyprland for window management
-* Eww for the top bar
+* Eww for the top bar widget
 * Mako for notifications

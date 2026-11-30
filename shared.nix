@@ -3,13 +3,22 @@
     config,
     pkgs,
     lib,
+    system,
     ...
   }:
   {
     # TODO set this based on warnings
     # system.stateVersion = "26.05";
+    
+    # -------------------------- LOCALIZATION
 
     time.timeZone = "Europe/Berlin";
+    # Select internationalisation properties.
+    i18n.defaultLocale = "en_US.UTF-8";
+
+
+    
+    # -------------------------- PACKAGES
 
     environment.systemPackages = with pkgs; [
       brightnessctl
@@ -43,6 +52,9 @@
       wl-clipboard
     ];
 
+
+    # -------------------------- USER
+
     users.users.tabula-rasa = {
       createHome = true;
       isNormalUser = true;
@@ -61,9 +73,11 @@
       initialPassword = "blankslate";
     };
 
+
+
     # -------------------------- NIX
 
-    nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+    nixpkgs.hostPlatform = lib.mkDefault system;
 
     nix.settings = {
       experimental-features = [
@@ -81,10 +95,12 @@
 
     virtualisation.docker.enable = true;
 
+
+
     # -------------------------- NETWORK
 
     networking = {
-      hostName = "vector";
+      hostName = "tabula-rasa";
       firewall = {
         allowedTCPPorts = [ ];
         checkReversePath = false;
@@ -93,8 +109,9 @@
       networkmanager.enable = true;
     };
 
-    # Select internationalisation properties.
-    i18n.defaultLocale = "en_US.UTF-8";
+
+    
+    # -------------------------- PRINTING
 
     services.ipp-usb.enable = true;
     services.printing = {
@@ -107,7 +124,10 @@
       startWhenNeeded = false;
     };
 
-    # --- Sound System ---
+
+    
+    # -------------------------- SOUND
+
     # PipeWire is the modern sound server that works well on Wayland.
     security.rtkit.enable = true;
 
@@ -154,7 +174,6 @@
     programs = {
       fuse.userAllowOther = true;
       ssh.startAgent = true;
-      starship.enable = true;
       nix-ld.enable = true;
       nix-ld.libraries = with pkgs; [
         vulkan-tools
@@ -166,15 +185,13 @@
 
     services.chrony.enable = true;
 
-    services.logind.settings.Login.HandleLidSwitch = "poweroff";
-
     services.greetd = {
       enable = true;
       settings = {
         # Configure the initial session for autologin
         default_session = {
           command = "${pkgs.hyprland}/bin/start-hyprland";
-          user = "lang-evolution";
+          user = "tabula-rasa";
         };
       };
     };
@@ -215,7 +232,6 @@
 
     # 1. Force the CPU into an efficient state
     powerManagement.cpuFreqGovernor = "powersave";
-
     # Load nvidia driver for Xorg and Wayland
     services.xserver.videoDrivers = [ "nvidia" ];
 
