@@ -1,4 +1,4 @@
-device_flake_dir=$1
+device=$1
 flake_path=${BASH_SOURCE[0]%/*}/../
 
 # Hardcoded identifiers

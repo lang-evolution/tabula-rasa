@@ -7,16 +7,14 @@
     ...
   }:
   {
-    # TODO set this based on warnings
-    # system.stateVersion = "26.05";
-    
+    system.stateVersion = "27.05";
+
     # -------------------------- LOCALIZATION
 
     # Select internationalisation properties.
     i18n.defaultLocale = "en_US.UTF-8";
     services.automatic-timezoned.enable = true;
 
-    
     # -------------------------- PACKAGES
 
     environment.systemPackages = with pkgs; [
@@ -51,6 +49,39 @@
       wl-clipboard
     ];
 
+    # -------------------------- FILESYSTEMS
+
+    fileSystems."/" = {
+      device = "none";
+      fsType = "tmpfs";
+      options = [
+        "size=3G"
+        "mode=755"
+      ]; # mode=755 so only root can write to those files
+    };
+
+    fileSystems."/home/tabula-rasa" = {
+      device = "none";
+      fsType = "tmpfs"; # Can be stored on normal drive or on tmpfs as well
+      options = [
+        "size=4G"
+        "mode=777"
+      ];
+    };
+
+    fileSystems."/nix" = {
+      device = "/dev/disk/by-partuuid/ac7edfd6-d0ae-449c-90d1-80cf62b03a64";
+      fsType = "nilfs2";
+    };
+
+    fileSystems."/boot" = {
+      device = "/dev/disk/by-partuuid/dd4a77ac-5cbb-465a-b51f-4a3bbcd525d8";
+      fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "dmask=0077"
+      ];
+    };
 
     # -------------------------- USER
 
@@ -72,8 +103,6 @@
       initialPassword = "blankslate";
     };
 
-
-
     # -------------------------- NIX
 
     nixpkgs.hostPlatform = lib.mkDefault system;
@@ -94,12 +123,10 @@
 
     virtualisation.docker.enable = true;
 
-
-
     # -------------------------- NETWORK
 
     networking = {
-      hostName = "tabula-rasa";
+      # hostName = "85bc0dbb-e7c5-4634-92a2-c1d39936a41d";
       firewall = {
         allowedTCPPorts = [ ];
         checkReversePath = false;
@@ -108,8 +135,6 @@
       networkmanager.enable = true;
     };
 
-
-    
     # -------------------------- PRINTING
 
     services.ipp-usb.enable = true;
@@ -123,8 +148,6 @@
       startWhenNeeded = false;
     };
 
-
-    
     # -------------------------- SOUND
 
     # PipeWire is the modern sound server that works well on Wayland.
@@ -150,9 +173,10 @@
       extraPortals = with pkgs; [
         xdg-desktop-portal-hyprland
       ];
+      config.common = {
+        default = [ "gtk" ];
+      };
     };
-
-    # ------------------------------------ GPU Section
 
     # Enable OpenGL
     hardware = {
@@ -161,12 +185,6 @@
       graphics = {
         enable = true;
         enable32Bit = true;
-      };
-      nvidia = {
-        modesetting.enable = true;
-        open = true;
-        nvidiaSettings = true;
-        package = config.boot.kernelPackages.nvidiaPackages.beta;
       };
     };
 
@@ -190,7 +208,7 @@
         # Configure the initial session for autologin
         default_session = {
           command = "${pkgs.hyprland}/bin/start-hyprland";
-          user = "tabula-rasa";
+          user = "tab";
         };
       };
     };
@@ -229,33 +247,7 @@
       };
     };
 
-    # 1. Force the CPU into an efficient state
-    powerManagement.cpuFreqGovernor = "powersave";
-    # Load nvidia driver for Xorg and Wayland
-    services.xserver.videoDrivers = [ "nvidia" ];
-
-    # 2. Aggressively clamp the hardware performance via TLP
-    services.tlp = {
-      enable = true;
-      settings = {
-        # Prevent the Intel CPU from aggressively boosting clocks
-        INTEL_GPU_MIN_FREQ_ON_AC = 300;
-        INTEL_GPU_MAX_FREQ_ON_AC = 800;
-
-        # Limit the maximum scale of CPU performance to 70%
-        # This kills heat spikes completely, keeping fans silent
-        CPU_MAX_PERF_ON_AC = 70;
-        CPU_MAX_PERF_ON_BAT = 60;
-
-        # Tell Intel's hardware to prioritize quiet/cool operation over performance
-        CPU_ENERGY_PERF_POLICY_ON_AC = "power";
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-      };
-    };
-
-    hardware.bluetooth.enable = true;
-    hardware.bluetooth.powerOnBoot = true;
-    hardware.enableRedistributableFirmware = true; # Required for some USB chips
+    boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
     services.blueman.enable = true;
   }

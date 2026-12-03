@@ -10,3 +10,15 @@ and thus purged on shutdown.
 * Hyprland for window management
 * Eww for the top bar widget
 * Mako for notifications
+
+## Organization
+
+* `./shared.nix` - Generic configuration
+* `./devices/...` - Device specific customization
+
+## Usage
+
+* Get a readonly lockable usb
+* `lsblk` to identify the usb's device alias (like sda)
+* `sudo ./bin/wipe-autopartition.sh /dev/sd?`
+* `sudo ./bin/install-nixos.sh <device>` (From `./devices/<device>`)

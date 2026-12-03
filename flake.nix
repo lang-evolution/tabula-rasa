@@ -1,5 +1,5 @@
 {
-  description = "Tabula Rasa - Vector 17HX Edition";
+  description = "Tabula Rasa OS";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -18,10 +18,13 @@
       };
     in
     {
-      nixosConfigurations.tabula-rasa = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.vector = nixpkgs.lib.nixosSystem {
         system = system;
         pkgs = pkgs;
-        modules = [ ../shared.nix ./device.nix ];
+        modules = [
+          ./shared.nix
+          ./devices/vector.nix
+        ];
       };
     };
 }
