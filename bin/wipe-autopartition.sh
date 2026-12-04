@@ -1,5 +1,5 @@
 #! /usr/bin/env nix-shell
-#! nix-shell -i bash -p util-linux nilfs-utils
+#! nix-shell -i bash -p util-linux nilfs-utils parted
 
 # WARNING - CAN CAUSE IRREVERSIBLE DATA LOSS
 
@@ -22,8 +22,12 @@ echo -e "size=128M,type=uefi,uuid=$PART_BOOT,bootable\nsize=+,type=linux,uuid=$P
 sleep 2
 
 # Format partitions without safety checks
-sudo mkfs.vfat -I /dev/disk/by-partuuid/$PART_BOOT
-sudo mkfs.nilfs2 -f /dev/disk/by-partuuid/$PART_NIX
+mkfs.fat -F 32 -I /dev/disk/by-partuuid/$PART_BOOT
+mkfs.nilfs2 -f /dev/disk/by-partuuid/$PART_NIX
+
+# Set flags
+parted $disk set 1 boot on
+parted $disk set 1 esp on
 
 
 echo "$disk has been successfully partitioned!"

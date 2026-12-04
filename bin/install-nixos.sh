@@ -12,7 +12,7 @@ umount -q /dev/disk/by-partuuid/$PART_NIX
 # Enable exit on failure
 set -ex
 
-root_dir=/tmp/`uuidgen`
+root_dir=/mnt/fake-tmp/`uuidgen`
 
 # Make unique tmp root
 mkdir -p $root_dir/{boot,nix}

@@ -18,35 +18,36 @@
     # -------------------------- PACKAGES
 
     environment.systemPackages = with pkgs; [
-      brightnessctl
-      chromium
-      cryptsetup
-      eww
-      ffmpeg_6
-      file-roller
-      firefox
-      fuse3
-      git
-      helix
-      htop
-      hyprland
-      hyprlauncher
-      hyprpaper
-      inetutils
-      inotify-tools
-      kitty
-      mako
-      nil
-      p7zip
-      pciutils
-      python3
-      rclone
-      ripgrep
-      sbctl
-      thunar
-      udev
-      wget
-      wl-clipboard
+      # FINDME
+      # brightnessctl
+      # chromium
+      # cryptsetup
+      # eww
+      # ffmpeg_6
+      # file-roller
+      # firefox
+      # fuse3
+      # git
+      # helix
+      # htop
+      # hyprland
+      # hyprlauncher
+      # hyprpaper
+      # inetutils
+      # inotify-tools
+      # kitty
+      # mako
+      # nil
+      # p7zip
+      # pciutils
+      # python3
+      # rclone
+      # ripgrep
+      # sbctl
+      # thunar
+      # udev
+      # wget
+      # wl-clipboard
     ];
 
     # -------------------------- FILESYSTEMS
@@ -56,18 +57,18 @@
       fsType = "tmpfs";
       options = [
         "size=3G"
-        "mode=755"
-      ]; # mode=755 so only root can write to those files
+        # "mode=755"
+      ]; # DISABLED -- mode=755 so only root can write to those files
     };
 
-    fileSystems."/home/tabula-rasa" = {
-      device = "none";
-      fsType = "tmpfs"; # Can be stored on normal drive or on tmpfs as well
-      options = [
-        "size=4G"
-        "mode=777"
-      ];
-    };
+    # fileSystems."/home/tabula-rasa" = {
+    #   device = "none";
+    #   fsType = "tmpfs"; # Can be stored on normal drive or on tmpfs as well
+    #   options = [
+    #     "size=4G"
+    #     "mode=777"
+    #   ];
+    # };
 
     fileSystems."/nix" = {
       device = "/dev/disk/by-partuuid/ac7edfd6-d0ae-449c-90d1-80cf62b03a64";
@@ -228,9 +229,6 @@
     environment.sessionVariables = {
       WLR_NO_HARDWARE_CURSORS = "1"; # fixes invisible cursor
       NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
-      GBM_BACKEND = "nvidia-drm";
-      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-      LIBVA_DRIVER_NAME = "nvidia";
     };
 
     # Fonts
