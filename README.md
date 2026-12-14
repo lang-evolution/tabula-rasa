@@ -2,7 +2,7 @@
 
 The "clean slate" amnesiac nixos environment that starts fresh on every reboot.
 
-It prevents "works on my machine" issues and provides enhanced security,
+It prevents "works on my machine" issues and document bloat, and provides enhanced security,
 since sensitive information is stored in volatile memory (with the exception of cached nix packages)
 and thus purged on shutdown.
 
